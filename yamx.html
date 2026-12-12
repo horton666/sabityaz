@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Технический Центр ИНФОРКОМ</title>
+    <style>
+        /* Общие настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth; /* Плавная прокрутка */
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Оранжевый цвет бренда */
+        :root {
+            --primary-orange: #f47b20;
+            --dark-bg: #1a1a1a;
+        }
+
+        /* --- Шапка --- */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 22px;
+            text-transform: uppercase;
+            color: #333;
+        }
+        
+        .logo-icon {
+            font-size: 36px;
+            margin-right: 15px;
+            color: #333;
+        }
+
+        .contacts {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .phone {
+            font-weight: bold;
+            font-size: 22px;
+            color: var(--primary-orange);
+            white-space: nowrap;
+            margin-bottom: 5px;
+        }
+
+        .email {
+            color: #666;
+            font-size: 16px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 2px;
+            display: inline-block;
+        }
+
+        /* Меню */
+        nav {
+            background-color: #f5f5f5;
+            padding: 15px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-orange);
+            transition: 0.3s;
+        }
+
+        /* --- Баннер --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x600?text=Truck+Background') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background-color: var(--primary-orange);
+            color: #fff;
+            padding: 15px 40px;
+            text-transform: uppercase;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #d96615;
+        }
+
+        /* --- Преимущества --- */
+        .advantages {
+            padding: 60px 0;
+            background: #fff;
+        }
+
+        .grid-adv {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .adv-card {
+            border: 1px solid #eee;
+            padding: 30px 20px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .adv-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary-orange);
+        }
+
+        .adv-num {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #ddd;
+            font-weight: bold;
+        }
+
+        .adv-icon {
+            font-size: 40px;
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .adv-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        /* --- Блок "О компании" --- */
+        .about-block {
+            background-color: var(--primary-orange);
+            color: #fff;
+            padding: 60px 0;
+            margin-top: 40px;
+        }
+
+        .about-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .about-desc {
+            max-width: 400px;
+            border-left: 2px solid #fff;
+            padding-left: 20px;
+        }
+
+        /* --- Бренды --- */
+        .brands {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .brands h2 {
+            text-align: left;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 колонки на ПК */
+            gap: 20px;
+        }
+
+        .brand-item {
+            border: 1px solid #eee;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 120px;
+            background: #fff;
+        }
+
+        .brand-item img {
+            max-width: 100%;
+            max-height: 100%;
+            filter: grayscale(100%);
+            transition: 0.3s;
+        }
+
+        .brand-item:hover img {
+            filter: grayscale(0%);
+        }
+
+        /* --- Футер --- */
+        footer {
+            background: #222;
+            color: #888;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .header-top { flex-direction: column; text-align: center; gap: 20px; }
+            .contacts { align-items: center; }
+            .nav-menu { flex-wrap: wrap; justify-content: center; }
+            .grid-adv { grid-template-columns: 1fr; }
+            .about-flex { flex-direction: column; text-align: center; }
+            .about-desc { border-left: none; border-top: 2px solid #fff; padding: 20px 0 0; margin-top: 20px; }
+            
+            /* На мобильных делаем 2 колонки для брендов */
+            .brand-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <!-- Логотип -->
+                <div class="logo">
+                    <span class="logo-icon">⚙️</span> 
+                    ТЕХНИЧЕСКИЙ ЦЕНТР ИНФОРКОМ
+                </div>
+                <!-- Контакты (справа) -->
+                <div class="contacts">
+                    <span class="phone">+7 (904) 107-56-66</span>
+                    <a href="mailto:9041075666sss@mail.ru" class="email">9041075666sss@mail.ru</a>
+                </div>
+            </div>
+        </div>
+        <!-- Меню навигации -->
+        <nav>
+            <div class="container">
+                <ul class="nav-menu">
+                    <li><a href="#price">ПРАЙС-ЛИСТ</a></li>
+                    <li><a href="#services">УСЛУГИ СТО</a></li>
+                    <li><a href="#parts">ЗАПЧАСТИ</a></li>
+                    <li><a href="#razborka">РАЗБОРКА</a></li>
+                    <li><a href="#buyout">ВЫКУП ТЕХНИКИ</a></li>
+                    <li><a href="#delivery">ДОСТАВКА ПО РОССИИ</a></li>
+                    <li><a href="#about">О КОМПАНИИ</a></li>
+                    <li><a href="#contacts">КОНТАКТЫ</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <div class="container">
+            <h1>Обслуживание и ремонт грузовых авто</h1>
+            <p>Ремонт любой сложности и техническое обслуживание грузовых транспортных средств любого производства</p>
+            <a href="#services" class="btn">Перейти в каталог</a>
+        </div>
+    </section>
+
+    <!-- Блок с преимуществами (5 карточек) -->
+    <section class="advantages">
+        <div class="container">
+            <div class="grid-adv">
+                <div class="adv-card">
+                    <span class="adv-num">01</span>
+                    <div class="adv-icon">⚙️</div>
+                    <h3>Полный спектр сервисных услуг</h3>
+                </div>
+                <div class="adv-card">
+                    <span class="adv-num">02</span>
+                    <div class="adv-icon">📋</div>
+                    <h3>Прайс на услуги техцентра</h3>
+                </div>
+                <div class="adv-card">
+                    <span class="adv-num">03</span>
+                    <div class="adv-icon">🛠️</div>
+                    <h3>Широкий ассортимент запчастей</h3>
+                </div>
+                <div class="adv-card">
+                    <span class="adv-num">04</span>
+                    <div class="adv-icon">📦</div>
+                    <h3>Доставка по всей России</h3>
+                </div>
+                <div class="adv-card">
+                    <span class="adv-num">05</span>
+                    <div class="adv-icon">🚛</div>
+                    <h3>Оперативная эвакуация транспорта</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Оранжевый блок -->
+    <section class="about-block" id="about">
+        <div class="container">
+            <div class="about-flex">
+                <div class="about-text">
+                    <h2>Ремонт, разбор грузовиков и продажа б/у запчастей</h2>
+                    <a href="#" class="btn" style="background:#fff; color:var(--primary-orange);">О компании →</a>
+                </div>
+                <div class="about-desc">
+                    <p>Профессиональный подход в решении технических проблем грузового автотранспорта</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок с брендами -->
+    <section class="brands">
+        <div class="container">
+            <h2>Мы работаем с марками грузовых авто</h2>
+            <p style="text-align:left; margin-bottom: 40px; color: #777;">Лидеры в производстве грузового автотранспорта</p>
+            
+            <div class="brand-grid">
+                <!-- Заглушки вместо логотипов. Вставьте <img> с ссылками на реальные лого -->
+                <div class="brand-item"><h2>SITRAK</h2></div>
+                <div class="brand-item"><h2>SCANIA</h2></div>
+                <div class="brand-item"><h2>VOLVO</h2></div>
+                <div class="brand-item"><h2>MAN</h2></div>
+                <div class="brand-item"><h2>IVECO</h2></div>
+                <div class="brand-item"><h2>MERCEDES</h2></div>
+                <div class="brand-item"><h2>DAF</h2></div>
+                <div class="brand-item"><h2>RENAULT</h2></div>
+                
+                <!-- Новые добавленные бренды -->
+                <div class="brand-item"><h2>YAZ</h2></div>
+                <div class="brand-item"><h2>GAZ</h2></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Технический Центр ИНФОРКОМ. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

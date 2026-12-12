@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Технический Центр ИНФОРКОМ</title>
+    <title>РўРµС…РЅРёС‡РµСЃРєРёР№ Р¦РµРЅС‚СЂ РРќР¤РћР РљРћРњ</title>
     <style>
-        /* Общие настройки */
+        /* РћР±С‰РёРµ РЅР°СЃС‚СЂРѕР№РєРё */
         * {
             margin: 0;
             padding: 0;
@@ -16,7 +16,8 @@
         body {
             color: #333;
             line-height: 1.6;
-            scroll-behavior: smooth; /* Плавная прокрутка */
+            scroll-behavior: smooth;
+            background-color: #fafafa;
         }
 
         a { text-decoration: none; color: inherit; }
@@ -26,15 +27,16 @@
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
+            background-color: #fff;
         }
 
-        /* Оранжевый цвет бренда */
+        /* РћСЂР°РЅР¶РµРІС‹Р№ С†РІРµС‚ Рё С‚РµРјРЅРѕ-СЃРёРЅРёР№ */
         :root {
             --primary-orange: #f47b20;
-            --dark-bg: #1a1a1a;
+            --dark-blue: #1a2634;
         }
 
-        /* --- Шапка --- */
+        /* --- РЁР°РїРєР° --- */
         header {
             padding: 20px 0;
             border-bottom: 1px solid #eee;
@@ -60,7 +62,7 @@
         .logo-icon {
             font-size: 36px;
             margin-right: 15px;
-            color: #333;
+            color: var(--primary-orange);
         }
 
         .contacts {
@@ -86,7 +88,7 @@
             display: inline-block;
         }
 
-        /* Меню */
+        /* РњРµРЅСЋ */
         nav {
             background-color: #f5f5f5;
             padding: 15px 0;
@@ -105,15 +107,14 @@
             transition: 0.3s;
         }
 
-        /* --- Баннер --- */
+        /* --- Р“Р»Р°РІРЅС‹Р№ Р±Р°РЅРЅРµСЂ --- */
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x600?text=Truck+Background') no-repeat center center/cover;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
             height: 500px;
             display: flex;
             align-items: center;
             color: #fff;
             text-align: center;
-            position: relative;
         }
 
         .hero h1 {
@@ -139,130 +140,206 @@
             cursor: pointer;
             transition: 0.3s;
             display: inline-block;
+            text-align: center;
         }
 
         .btn:hover {
             background-color: #d96615;
         }
 
-        /* --- Преимущества --- */
-        .advantages {
-            padding: 60px 0;
-            background: #fff;
-        }
+        /* --- РџСЂРµРёРјСѓС‰РµСЃС‚РІР° --- */
+        .advantages { padding: 60px 0; }
+        .grid-adv { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+        .adv-card { border: 1px solid #eee; padding: 30px 20px; position: relative; transition: 0.3s; }
+        .adv-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-color: var(--primary-orange); }
+        .adv-num { position: absolute; top: 10px; right: 10px; color: #ddd; font-weight: bold; }
+        .adv-icon { font-size: 40px; color: var(--primary-orange); margin-bottom: 15px; display: block; }
+        .adv-card h3 { font-size: 16px; margin-bottom: 10px; }
 
-        .grid-adv {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 20px;
-        }
-
-        .adv-card {
-            border: 1px solid #eee;
-            padding: 30px 20px;
-            position: relative;
-            transition: 0.3s;
-        }
-
-        .adv-card:hover {
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            border-color: var(--primary-orange);
-        }
-
-        .adv-num {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            color: #ddd;
-            font-weight: bold;
-        }
-
-        .adv-icon {
-            font-size: 40px;
-            color: var(--primary-orange);
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .adv-card h3 {
-            font-size: 16px;
-            margin-bottom: 10px;
-        }
-
-        /* --- Блок "О компании" --- */
+        /* --- Р‘Р»РѕРє "Рћ РєРѕРјРїР°РЅРёРё" (РћСЂР°РЅР¶РµРІС‹Р№) --- */
         .about-block {
             background-color: var(--primary-orange);
             color: #fff;
             padding: 60px 0;
-            margin-top: 40px;
+            margin: 40px -20px;
         }
 
         .about-flex {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 0 20px;
         }
 
-        .about-text h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-            max-width: 600px;
-        }
+        .about-text h2 { font-size: 36px; margin-bottom: 20px; max-width: 600px; }
+        .about-desc { max-width: 400px; border-left: 2px solid #fff; padding-left: 20px; }
 
-        .about-desc {
-            max-width: 400px;
-            border-left: 2px solid #fff;
-            padding-left: 20px;
-        }
-
-        /* --- Бренды --- */
-        .brands {
-            padding: 80px 0;
-            text-align: center;
-        }
-
-        .brands h2 {
-            text-align: left;
-            font-size: 32px;
-            margin-bottom: 40px;
-        }
-
-        .brand-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr); /* 4 колонки на ПК */
-            gap: 20px;
-        }
-
-        .brand-item {
-            border: 1px solid #eee;
-            padding: 30px;
+        /* --- РЎС‚СЂР°РЅРёС†Р° Р РђР—Р‘РћР РљРђ --- */
+        .razborka-section { padding: 40px 0 80px 0; background: #fff; }
+        .breadcrumbs { font-size: 14px; color: #888; margin-bottom: 30px; }
+        .breadcrumbs span { color: var(--primary-orange); }
+        .page-title { font-size: 32px; font-weight: bold; text-transform: uppercase; margin-bottom: 30px; color: #222; }
+        .razborka-top { display: flex; margin-bottom: 40px; border-left: 4px solid var(--primary-orange); background: #f7f7f7; }
+        .razborka-info { flex: 1; padding: 40px; }
+        .razborka-info .subtitle { color: var(--primary-orange); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: bold; }
+        .razborka-info h2 { font-size: 36px; font-weight: normal; margin-bottom: 15px; color: #222; }
+        .razborka-info p { color: #666; font-size: 15px; line-height: 1.8; }
+        
+        .razborka-request {
+            background-color: var(--dark-blue);
+            color: #fff;
+            width: 400px;
+            padding: 40px;
             display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .razborka-request h3 { font-size: 22px; margin-bottom: 15px; font-weight: normal; }
+        .razborka-request p { font-size: 14px; color: #aaa; margin-bottom: 25px; line-height: 1.5; }
+        .razborka-request .request-phone { text-align: center; font-size: 24px; font-weight: bold; margin-top: 20px; color: #fff; }
+
+        .razborka-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 50px; }
+        .cat-card { border: 1px solid #eee; padding: 30px 25px; background: #fff; transition: 0.3s; height: 100%; }
+        .cat-card:hover { box-shadow: 0 5px 20px rgba(0,0,0,0.05); border-color: var(--primary-orange); }
+        .cat-card h3 { font-size: 18px; margin-bottom: 15px; color: #222; }
+        .cat-card p { font-size: 14px; color: #777; line-height: 1.6; }
+        .quick-nav-title { font-size: 28px; font-weight: normal; margin-bottom: 30px; }
+
+        /* --- Р‘Р»РѕРє Р—РђРџР РћРЎРђ (РўРµРјРЅС‹Р№) --- */
+        .request-block-section { padding: 0 0 80px 0; background: #fff; }
+        .request-box-large {
+            background-color: var(--dark-blue);
+            color: #fff;
+            max-width: 600px;
+            padding: 50px;
+            border-top: 4px solid var(--primary-orange);
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .request-box-large h3 { font-size: 28px; margin-bottom: 20px; font-weight: normal; }
+        .request-box-large p { font-size: 16px; color: #b0b8c1; margin-bottom: 30px; line-height: 1.6; }
+        .request-box-large .btn { width: 100%; text-transform: none; font-size: 18px; padding: 18px; }
+        .request-box-large .request-phone { text-align: center; font-size: 26px; font-weight: bold; margin-top: 25px; color: #fff; letter-spacing: 1px; }
+
+        /* --- Р‘СЂРµРЅРґС‹ --- */
+        .brands { padding: 40px 0 80px 0; text-align: center; }
+        .brands h2 { text-align: left; font-size: 32px; margin-bottom: 40px; }
+        .brand-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .brand-item { border: 1px solid #eee; padding: 30px; display: flex; justify-content: center; align-items: center; height: 120px; }
+        .brand-item h2 { margin: 0; font-size: 24px; color: #333; }
+
+        /* --- Р¤СѓС‚РµСЂ --- */
+        footer { background: #222; color: #888; padding: 40px 0; text-align: center; }
+
+        /* ========================================================= */
+        /* --- РЎРўРР›Р Р”Р›РЇ РњРћР”РђР›Р¬РќРћР“Рћ РћРљРќРђ (Р¤РћР РњР«) --- */
+        /* ========================================================= */
+        .modal-overlay {
+            display: none; /* РЎРєСЂС‹С‚Рѕ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ */
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
             justify-content: center;
             align-items: center;
-            height: 120px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
             background: #fff;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 8px;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--primary-orange);
         }
 
-        .brand-item img {
-            max-width: 100%;
-            max-height: 100%;
-            filter: grayscale(100%);
-            transition: 0.3s;
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
         }
 
-        .brand-item:hover img {
-            filter: grayscale(0%);
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            line-height: 1;
         }
 
-        /* --- Футер --- */
-        footer {
-            background: #222;
-            color: #888;
-            padding: 40px 0;
+        .close-modal:hover { color: #333; }
+
+        .modal-content h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .modal-content p {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-orange);
+        }
+
+        .modal-content .btn {
+            width: 100%;
+            margin-top: 10px;
+            text-transform: none;
+            font-size: 16px;
+        }
+
+        /* РЎРѕРѕР±С‰РµРЅРёРµ РѕР± СѓСЃРїРµС…Рµ */
+        .success-message {
+            display: none;
             text-align: center;
+            padding: 20px 0;
+        }
+        .success-message h3 { color: #2e7d32; margin-bottom: 15px; }
+        .success-message p { color: #555; }
+
+        /* РђРґР°РїС‚РёРІРЅРѕСЃС‚СЊ */
+        @media (max-width: 992px) {
+            .razborka-top { flex-direction: column; border-left: none; border-top: 4px solid var(--primary-orange); }
+            .razborka-request { width: 100%; }
+            .razborka-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
-        /* Адаптивность для мобильных */
         @media (max-width: 768px) {
             .header-top { flex-direction: column; text-align: center; gap: 20px; }
             .contacts { align-items: center; }
@@ -270,113 +347,137 @@
             .grid-adv { grid-template-columns: 1fr; }
             .about-flex { flex-direction: column; text-align: center; }
             .about-desc { border-left: none; border-top: 2px solid #fff; padding: 20px 0 0; margin-top: 20px; }
-            
-            /* На мобильных делаем 2 колонки для брендов */
             .brand-grid { grid-template-columns: repeat(2, 1fr); }
+            .razborka-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 28px; }
+            .page-title { font-size: 24px; }
+            .razborka-info h2 { font-size: 28px; }
+            .request-box-large { padding: 30px 20px; }
+            .request-box-large h3 { font-size: 22px; }
+            .modal-content { padding: 30px 20px; margin: 0 15px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Шапка сайта -->
+    <!-- РЁР°РїРєР° СЃР°Р№С‚Р° -->
     <header>
         <div class="container">
             <div class="header-top">
-                <!-- Логотип -->
                 <div class="logo">
-                    <span class="logo-icon">⚙️</span> 
-                    ТЕХНИЧЕСКИЙ ЦЕНТР ИНФОРКОМ
+                    <span class="logo-icon">вљ™пёЏ</span> 
+                    РўР•РҐРќРР§Р•РЎРљРР™ Р¦Р•РќРўР  РРќР¤РћР РљРћРњ
                 </div>
-                <!-- Контакты (справа) -->
                 <div class="contacts">
                     <span class="phone">+7 (904) 107-56-66</span>
                     <a href="mailto:9041075666sss@mail.ru" class="email">9041075666sss@mail.ru</a>
                 </div>
             </div>
         </div>
-        <!-- Меню навигации -->
         <nav>
             <div class="container">
                 <ul class="nav-menu">
-                    <li><a href="#price">ПРАЙС-ЛИСТ</a></li>
-                    <li><a href="#services">УСЛУГИ СТО</a></li>
-                    <li><a href="#parts">ЗАПЧАСТИ</a></li>
-                    <li><a href="#razborka">РАЗБОРКА</a></li>
-                    <li><a href="#buyout">ВЫКУП ТЕХНИКИ</a></li>
-                    <li><a href="#delivery">ДОСТАВКА ПО РОССИИ</a></li>
-                    <li><a href="#about">О КОМПАНИИ</a></li>
-                    <li><a href="#contacts">КОНТАКТЫ</a></li>
+                    <li><a href="#price">РџР РђР™РЎ-Р›РРЎРў</a></li>
+                    <li><a href="#services">РЈРЎР›РЈР“Р РЎРўРћ</a></li>
+                    <li><a href="#parts">Р—РђРџР§РђРЎРўР</a></li>
+                    <li><a href="#razborka-page">Р РђР—Р‘РћР РљРђ</a></li>
+                    <li><a href="#buyout">Р’Р«РљРЈРџ РўР•РҐРќРРљР</a></li>
+                    <li><a href="#delivery">Р”РћРЎРўРђР’РљРђ РџРћ Р РћРЎРЎРР</a></li>
+                    <li><a href="#about">Рћ РљРћРњРџРђРќРР</a></li>
+                    <li><a href="#contacts">РљРћРќРўРђРљРўР«</a></li>
                 </ul>
             </div>
         </nav>
     </header>
 
-    <!-- Главный баннер -->
+    <!-- Р“Р»Р°РІРЅС‹Р№ Р±Р°РЅРЅРµСЂ -->
     <section class="hero">
-        <div class="container">
-            <h1>Обслуживание и ремонт грузовых авто</h1>
-            <p>Ремонт любой сложности и техническое обслуживание грузовых транспортных средств любого производства</p>
-            <a href="#services" class="btn">Перейти в каталог</a>
+        <div class="container" style="background: transparent;">
+            <h1>РћР±СЃР»СѓР¶РёРІР°РЅРёРµ Рё СЂРµРјРѕРЅС‚ РіСЂСѓР·РѕРІС‹С… Р°РІС‚Рѕ</h1>
+            <p>Р РµРјРѕРЅС‚ Р»СЋР±РѕР№ СЃР»РѕР¶РЅРѕСЃС‚Рё Рё С‚РµС…РЅРёС‡РµСЃРєРѕРµ РѕР±СЃР»СѓР¶РёРІР°РЅРёРµ РіСЂСѓР·РѕРІС‹С… С‚СЂР°РЅСЃРїРѕСЂС‚РЅС‹С… СЃСЂРµРґСЃС‚РІ Р»СЋР±РѕРіРѕ РїСЂРѕРёР·РІРѕРґСЃС‚РІР°</p>
+            <a href="#services" class="btn">РџРµСЂРµР№С‚Рё РІ РєР°С‚Р°Р»РѕРі</a>
         </div>
     </section>
 
-    <!-- Блок с преимуществами (5 карточек) -->
+    <!-- Р‘Р»РѕРє СЃ РїСЂРµРёРјСѓС‰РµСЃС‚РІР°РјРё -->
     <section class="advantages">
         <div class="container">
             <div class="grid-adv">
-                <div class="adv-card">
-                    <span class="adv-num">01</span>
-                    <div class="adv-icon">⚙️</div>
-                    <h3>Полный спектр сервисных услуг</h3>
-                </div>
-                <div class="adv-card">
-                    <span class="adv-num">02</span>
-                    <div class="adv-icon">📋</div>
-                    <h3>Прайс на услуги техцентра</h3>
-                </div>
-                <div class="adv-card">
-                    <span class="adv-num">03</span>
-                    <div class="adv-icon">🛠️</div>
-                    <h3>Широкий ассортимент запчастей</h3>
-                </div>
-                <div class="adv-card">
-                    <span class="adv-num">04</span>
-                    <div class="adv-icon">📦</div>
-                    <h3>Доставка по всей России</h3>
-                </div>
-                <div class="adv-card">
-                    <span class="adv-num">05</span>
-                    <div class="adv-icon">🚛</div>
-                    <h3>Оперативная эвакуация транспорта</h3>
-                </div>
+                <div class="adv-card"><span class="adv-num">01</span><div class="adv-icon">вљ™пёЏ</div><h3>РџРѕР»РЅС‹Р№ СЃРїРµРєС‚СЂ СЃРµСЂРІРёСЃРЅС‹С… СѓСЃР»СѓРі</h3></div>
+                <div class="adv-card"><span class="adv-num">02</span><div class="adv-icon">рџ“‹</div><h3>РџСЂР°Р№СЃ РЅР° СѓСЃР»СѓРіРё С‚РµС…С†РµРЅС‚СЂР°</h3></div>
+                <div class="adv-card"><span class="adv-num">03</span><div class="adv-icon">рџ› пёЏ</div><h3>РЁРёСЂРѕРєРёР№ Р°СЃСЃРѕСЂС‚РёРјРµРЅС‚ Р·Р°РїС‡Р°СЃС‚РµР№</h3></div>
+                <div class="adv-card"><span class="adv-num">04</span><div class="adv-icon">рџ“¦</div><h3>Р”РѕСЃС‚Р°РІРєР° РїРѕ РІСЃРµР№ Р РѕСЃСЃРёРё</h3></div>
+                <div class="adv-card"><span class="adv-num">05</span><div class="adv-icon">рџљ›</div><h3>РћРїРµСЂР°С‚РёРІРЅР°СЏ СЌРІР°РєСѓР°С†РёСЏ С‚СЂР°РЅСЃРїРѕСЂС‚Р°</h3></div>
             </div>
         </div>
     </section>
 
-    <!-- Оранжевый блок -->
+    <!-- РћСЂР°РЅР¶РµРІС‹Р№ Р±Р»РѕРє -->
     <section class="about-block" id="about">
-        <div class="container">
+        <div class="container" style="background: transparent;">
             <div class="about-flex">
                 <div class="about-text">
-                    <h2>Ремонт, разбор грузовиков и продажа б/у запчастей</h2>
-                    <a href="#" class="btn" style="background:#fff; color:var(--primary-orange);">О компании →</a>
+                    <h2>Р РµРјРѕРЅС‚, СЂР°Р·Р±РѕСЂ РіСЂСѓР·РѕРІРёРєРѕРІ Рё РїСЂРѕРґР°Р¶Р° Р±/Сѓ Р·Р°РїС‡Р°СЃС‚РµР№</h2>
+                    <a href="#" class="btn" style="background:#fff; color:var(--primary-orange);">Рћ РєРѕРјРїР°РЅРёРё в†’</a>
                 </div>
                 <div class="about-desc">
-                    <p>Профессиональный подход в решении технических проблем грузового автотранспорта</p>
+                    <p>РџСЂРѕС„РµСЃСЃРёРѕРЅР°Р»СЊРЅС‹Р№ РїРѕРґС…РѕРґ РІ СЂРµС€РµРЅРёРё С‚РµС…РЅРёС‡РµСЃРєРёС… РїСЂРѕР±Р»РµРј РіСЂСѓР·РѕРІРѕРіРѕ Р°РІС‚РѕС‚СЂР°РЅСЃРїРѕСЂС‚Р°</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Блок с брендами -->
+    <!-- РЎР•РљР¦РРЇ: Р РђР—Р‘РћР РљРђ -->
+    <section class="razborka-section" id="razborka-page">
+        <div class="container">
+            <div class="breadcrumbs">
+                Р“Р»Р°РІРЅР°СЏ В» <span>Р Р°Р·Р±РѕСЂРєР° РіСЂСѓР·РѕРІРёРєРѕРІ Рё Р±/Сѓ Р·Р°РїС‡Р°СЃС‚Рё</span>
+            </div>
+            <h1 class="page-title">Р РђР—Р‘РћР РљРђ Р“Р РЈР—РћР’РРљРћР’ Р Р—РђРџР§РђРЎРўР Р‘/РЈ</h1>
+
+            <div class="razborka-top">
+                <div class="razborka-info">
+                    <div class="subtitle">Р РђР—Р‘РћР РљРђ Р“Р РЈР—РћР’Р«РҐ РђР’РўРћРњРћР‘РР›Р•Р™ вЂў Р”РћРњРћР”Р•Р”РћР’Рћ</div>
+                    <h2>Р‘/Сѓ Р·Р°РїС‡Р°СЃС‚Рё СЃ СЂР°Р·Р±РѕСЂРєРё РіСЂСѓР·РѕРІРёРєРѕРІ</h2>
+                    <p>РћСЂРёРіРёРЅР°Р»СЊРЅС‹Рµ Р±/Сѓ СѓР·Р»С‹ Рё РґРµС‚Р°Р»Рё РµРІСЂРѕРїРµР№СЃРєРёС… РіСЂСѓР·РѕРІРёРєРѕРІ. РџСѓР±Р»РёРєСѓРµРј РєРѕРЅРєСЂРµС‚РЅС‹Рµ РїРѕР·РёС†РёРё СЃ РЅРѕРјРµСЂР°РјРё Рё С„РѕС‚РѕРіСЂР°С„РёСЏРјРё, Р° СЃРѕРІРјРµСЃС‚РёРјРѕСЃС‚СЊ РїСЂРѕРІРµСЂСЏРµРј РїРѕ VIN, РјР°СЂРєРёСЂРѕРІРєРµ СЃС‚Р°СЂРѕР№ РґРµС‚Р°Р»Рё Рё РґР°РЅРЅС‹Рј Р°РІС‚РѕРјРѕР±РёР»СЏ.</p>
+                </div>
+                <div class="razborka-request">
+                    <h3>РќСѓР¶РЅР° РєРѕРЅРєСЂРµС‚РЅР°СЏ Р·Р°РїС‡Р°СЃС‚СЊ?</h3>
+                    <p>РџСЂРёС€Р»РёС‚Рµ VIN, РЅР°Р·РІР°РЅРёРµ РґРµС‚Р°Р»Рё, РЅРѕРјРµСЂ СЃРѕ СЃС‚Р°СЂРѕРіРѕ СѓР·Р»Р° Рё С„РѕС‚РѕРіСЂР°С„РёРё вЂ” РїСЂРѕРІРµСЂРёРј РѕРїСѓР±Р»РёРєРѕРІР°РЅРЅС‹Рµ РїРѕР·РёС†РёРё Рё СЃРєР»Р°Рґ.</p>
+                    <!-- Р”РћР‘РђР’Р›Р•Рќ РљР›РђРЎРЎ Р”Р›РЇ РћРўРљР Р«РўРРЇ РњРћР”РђР›Р¬РќРћР“Рћ РћРљРќРђ -->
+                    <button class="btn open-modal-btn">РћС‚РїСЂР°РІРёС‚СЊ Р·Р°РїСЂРѕСЃ</button>
+                    <div class="request-phone">+7 (904) 107-56-66</div>
+                </div>
+            </div>
+
+            <div class="razborka-grid">
+                <div class="cat-card"><h3>Р”РІРёРіР°С‚РµР»Рё Рё РЅР°РІРµСЃРЅРѕРµ</h3><p>Р”РІРёРіР°С‚РµР»Рё, С‚СѓСЂР±РёРЅС‹, РєРѕРјРїСЂРµСЃСЃРѕСЂС‹, СЃС‚Р°СЂС‚РµСЂС‹, РіРµРЅРµСЂР°С‚РѕСЂС‹, РЅР°СЃРѕСЃС‹ Рё СЌР»РµРјРµРЅС‚С‹ СЃРёСЃС‚РµРј РґРІРёРіР°С‚РµР»СЏ.</p></div>
+                <div class="cat-card"><h3>РљРџРџ Рё С‚СЂР°РЅСЃРјРёСЃСЃРёСЏ</h3><p>РљРѕСЂРѕР±РєРё РїРµСЂРµРґР°С‡, СЃС†РµРїР»РµРЅРёРµ, РїСЂРёРІРѕРґС‹, СЌР»РµРєС‚СЂРѕРЅРЅС‹Рµ Рё РјРµС…Р°РЅРёС‡РµСЃРєРёРµ СЌР»РµРјРµРЅС‚С‹ С‚СЂР°РЅСЃРјРёСЃСЃРёРё.</p></div>
+                <div class="cat-card"><h3>РњРѕСЃС‚С‹ Рё СЂРµРґСѓРєС‚РѕСЂС‹</h3><p>Р РµРґСѓРєС‚РѕСЂС‹, РґРёС„С„РµСЂРµРЅС†РёР°Р»С‹, РіР»Р°РІРЅС‹Рµ РїР°СЂС‹, Р±Р°Р»РєРё, СЃС‚СѓРїРёС†С‹ Рё РґРµС‚Р°Р»Рё РІРµРґСѓС‰РёС… РјРѕСЃС‚РѕРІ.</p></div>
+                <div class="cat-card"><h3>РљР°Р±РёРЅР° Рё СЌР»РµРєС‚СЂРѕРЅРёРєР°</h3><p>Р­Р»РµРєС‚СЂРѕРЅРЅС‹Рµ Р±Р»РѕРєРё, РѕРїС‚РёРєР°, СЌР»РµРјРµРЅС‚С‹ РєР°Р±РёРЅС‹, РїР»Р°СЃС‚РёРє, РїСЂРѕРІРѕРґРєР° Рё РґСЂСѓРіРёРµ СѓР·Р»С‹.</p></div>
+            </div>
+            <h2 class="quick-nav-title">Р‘С‹СЃС‚СЂС‹Р№ РїРµСЂРµС…РѕРґ Рє РЅСѓР¶РЅРѕРјСѓ СѓР·Р»Сѓ</h2>
+        </div>
+    </section>
+
+    <!-- Р‘Р›РћРљ Р—РђРџР РћРЎРђ (РўРµРјРЅС‹Р№) -->
+    <section class="request-block-section" id="contacts">
+        <div class="container">
+            <div class="request-box-large">
+                <h3>РќСѓР¶РЅР° РєРѕРЅРєСЂРµС‚РЅР°СЏ Р·Р°РїС‡Р°СЃС‚СЊ?</h3>
+                <p>РџСЂРёС€Р»РёС‚Рµ VIN, РЅР°Р·РІР°РЅРёРµ РґРµС‚Р°Р»Рё, РЅРѕРјРµСЂ СЃРѕ СЃС‚Р°СЂРѕРіРѕ СѓР·Р»Р° Рё С„РѕС‚РѕРіСЂР°С„РёРё вЂ” РїСЂРѕРІРµСЂРёРј РѕРїСѓР±Р»РёРєРѕРІР°РЅРЅС‹Рµ РїРѕР·РёС†РёРё Рё СЃРєР»Р°Рґ.</p>
+                <!-- Р”РћР‘РђР’Р›Р•Рќ РљР›РђРЎРЎ Р”Р›РЇ РћРўРљР Р«РўРРЇ РњРћР”РђР›Р¬РќРћР“Рћ РћРљРќРђ -->
+                <button class="btn open-modal-btn">РћС‚РїСЂР°РІРёС‚СЊ Р·Р°РїСЂРѕСЃ</button>
+                <div class="request-phone">+7 (904) 107-56-66</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Р‘Р»РѕРє СЃ Р±СЂРµРЅРґР°РјРё -->
     <section class="brands">
         <div class="container">
-            <h2>Мы работаем с марками грузовых авто</h2>
-            <p style="text-align:left; margin-bottom: 40px; color: #777;">Лидеры в производстве грузового автотранспорта</p>
-            
+            <h2>РњС‹ СЂР°Р±РѕС‚Р°РµРј СЃ РјР°СЂРєР°РјРё РіСЂСѓР·РѕРІС‹С… Р°РІС‚Рѕ</h2>
             <div class="brand-grid">
-                <!-- Заглушки вместо логотипов. Вставьте <img> с ссылками на реальные лого -->
                 <div class="brand-item"><h2>SITRAK</h2></div>
                 <div class="brand-item"><h2>SCANIA</h2></div>
                 <div class="brand-item"><h2>VOLVO</h2></div>
@@ -385,20 +486,112 @@
                 <div class="brand-item"><h2>MERCEDES</h2></div>
                 <div class="brand-item"><h2>DAF</h2></div>
                 <div class="brand-item"><h2>RENAULT</h2></div>
-                
-                <!-- Новые добавленные бренды -->
                 <div class="brand-item"><h2>YAZ</h2></div>
                 <div class="brand-item"><h2>GAZ</h2></div>
             </div>
         </div>
     </section>
 
-    <!-- Футер -->
+    <!-- Р¤СѓС‚РµСЂ -->
     <footer>
-        <div class="container">
-            <p>&copy; 2024 Технический Центр ИНФОРКОМ. Все права защищены.</p>
+        <div class="container" style="background: transparent;">
+            <p>&copy; 2024 РўРµС…РЅРёС‡РµСЃРєРёР№ Р¦РµРЅС‚СЂ РРќР¤РћР РљРћРњ. Р’СЃРµ РїСЂР°РІР° Р·Р°С‰РёС‰РµРЅС‹.</p>
         </div>
     </footer>
+
+    <!-- ========================================================= -->
+    <!-- РњРћР”РђР›Р¬РќРћР• РћРљРќРћ (Р¤РћР РњРђ Р—РђРЇР’РљР) -->
+    <!-- ========================================================= -->
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            
+            <!-- РЎР°РјР° С„РѕСЂРјР° -->
+            <div id="formContent">
+                <h3>РћСЃС‚Р°РІРёС‚СЊ Р·Р°СЏРІРєСѓ</h3>
+                <p>Р—Р°РїРѕР»РЅРёС‚Рµ С„РѕСЂРјСѓ, Рё РјС‹ СЃРІСЏР¶РµРјСЃСЏ СЃ РІР°РјРё РІ Р±Р»РёР¶Р°Р№С€РµРµ РІСЂРµРјСЏ РґР»СЏ СѓС‚РѕС‡РЅРµРЅРёСЏ РґРµС‚Р°Р»РµР№.</p>
+                
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label for="name">Р’Р°С€Рµ РёРјСЏ</label>
+                        <input type="text" id="name" placeholder="РРІР°РЅ РРІР°РЅРѕРІ" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">РќРѕРјРµСЂ С‚РµР»РµС„РѕРЅР°</label>
+                        <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Р­Р»РµРєС‚СЂРѕРЅРЅР°СЏ РїРѕС‡С‚Р° (Email)</label>
+                        <input type="email" id="email" placeholder="example@mail.ru" required>
+                    </div>
+                    <button type="submit" class="btn">РћС‚РїСЂР°РІРёС‚СЊ Р·Р°СЏРІРєСѓ</button>
+                </form>
+            </div>
+
+            <!-- РЎРѕРѕР±С‰РµРЅРёРµ РѕР± СѓСЃРїРµС…Рµ (СЃРєСЂС‹С‚Рѕ РёР·РЅР°С‡Р°Р»СЊРЅРѕ) -->
+            <div class="success-message" id="successMessage">
+                <h3>вњ… Р—Р°СЏРІРєР° РѕС‚РїСЂР°РІР»РµРЅР°!</h3>
+                <p>РЎРїР°СЃРёР±Рѕ! РќР°С€ РјРµРЅРµРґР¶РµСЂ СЃРІСЏР¶РµС‚СЃСЏ СЃ РІР°РјРё РІ Р±Р»РёР¶Р°Р№С€РµРµ РІСЂРµРјСЏ.</p>
+                <button class="btn close-success-btn" style="margin-top: 20px;">Р—Р°РєСЂС‹С‚СЊ</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- РЎРљР РРџРў Р”Р›РЇ Р РђР‘РћРўР« РњРћР”РђР›Р¬РќРћР“Рћ РћРљРќРђ -->
+    <!-- ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('requestModal');
+            const openBtns = document.querySelectorAll('.open-modal-btn');
+            const closeBtn = document.querySelector('.close-modal');
+            const form = document.getElementById('requestForm');
+            const formContent = document.getElementById('formContent');
+            const successMessage = document.getElementById('successMessage');
+            const closeSuccessBtn = document.querySelector('.close-success-btn');
+
+            // РћС‚РєСЂС‹С‚РёРµ РѕРєРЅР° РїРѕ РєРЅРѕРїРєР°Рј
+            openBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    modal.classList.add('active');
+                    // РЎР±СЂРѕСЃ С„РѕСЂРјС‹ РїСЂРё РєР°Р¶РґРѕРј РѕС‚РєСЂС‹С‚РёРё
+                    formContent.style.display = 'block';
+                    successMessage.style.display = 'none';
+                    form.reset();
+                });
+            });
+
+            // Р—Р°РєСЂС‹С‚РёРµ РїРѕ РєСЂРµСЃС‚РёРєСѓ
+            closeBtn.addEventListener('click', function() {
+                modal.classList.remove('active');
+            });
+
+            // Р—Р°РєСЂС‹С‚РёРµ РїРѕ РєР»РёРєСѓ РЅР° РїСѓСЃС‚РѕР№ С„РѕРЅ
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+
+            // РћР±СЂР°Р±РѕС‚РєР° РѕС‚РїСЂР°РІРєРё С„РѕСЂРјС‹
+            form.addEventListener('submit', function(e) {
+                e.preventDefault(); // РџСЂРµРґРѕС‚РІСЂР°С‰Р°РµРј РїРµСЂРµР·Р°РіСЂСѓР·РєСѓ СЃС‚СЂР°РЅРёС†С‹
+                
+                // Р—РґРµСЃСЊ РІ СЂРµР°Р»СЊРЅРѕСЃС‚Рё РєРѕРґ РѕС‚РїСЂР°РІРєРё РЅР° СЃРµСЂРІРµСЂ (AJAX)
+                
+                // РџРѕРєР°Р·С‹РІР°РµРј СЃРѕРѕР±С‰РµРЅРёРµ РѕР± СѓСЃРїРµС…Рµ
+                formContent.style.display = 'none';
+                successMessage.style.display = 'block';
+            });
+
+            // Р—Р°РєСЂС‹С‚РёРµ РїРѕСЃР»Рµ СѓСЃРїРµС€РЅРѕР№ РѕС‚РїСЂР°РІРєРё
+            closeSuccessBtn.addEventListener('click', function() {
+                modal.classList.remove('active');
+            });
+        });
+    </script>
 
 </body>
 </html>
